@@ -226,3 +226,31 @@ form.inline{display:inline;margin:0}
 footer{text-align:center;color:var(--muted);font-size:.76rem}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* ===== Navigasi & media pembelajaran ===== */
+.nav{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:13px;background:var(--glass2);overflow-x:auto}
+.nav a{padding:7px 14px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:.84rem;font-weight:600;white-space:nowrap;transition:color .15s,background .15s}
+.nav a:hover{color:var(--text)}
+.nav a.on{color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.nav a:focus-visible,.opsi:focus-visible,.btn:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+@media (max-width:900px){.topbar-in{flex-wrap:wrap}.nav{order:3;width:100%}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.prose p{margin:8px 0;line-height:1.7}
+.prose ul,.prose ol{padding-left:22px;margin:8px 0}
+.prose li{margin:6px 0;line-height:1.65}
+.prose .sec:first-child{margin-top:0}
+td.wrap{white-space:normal;min-width:220px}
+.isi-soal{margin:0 0 16px;line-height:1.7}
+input.jawab{width:88px;text-align:right;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+input.ok{border-color:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.22)}
+input.bad{border-color:#f87171;box-shadow:0 0 0 3px rgba(248,113,113,.22)}
+.alert.info{background:rgba(124,131,255,.12);border:1px solid rgba(124,131,255,.4);color:var(--text)}
+.opsi{display:block;width:100%;text-align:left;padding:12px 14px;margin-bottom:10px;border-radius:12px;border:1px solid var(--line2);background:var(--field);color:var(--text);font:inherit;font-size:.9rem;cursor:pointer;transition:border-color .15s,background .15s}
+.opsi:hover:not(:disabled){border-color:var(--accent)}
+.opsi:disabled{cursor:default}
+.opsi.benar{border-color:#10b981;background:rgba(16,185,129,.14)}
+.opsi.salah{border-color:#f87171;background:rgba(248,113,113,.14)}
+.penjelasan{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:.88rem;line-height:1.6;border:1px solid var(--line2);background:var(--glass2)}
+.penjelasan.p-ok{border-color:rgba(16,185,129,.5)}
+.penjelasan.p-bad{border-color:rgba(248,113,113,.5)}

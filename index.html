@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Round Robin Scheduler</title>
+<title>Media Pembelajaran Round Robin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -22,9 +22,15 @@
       </div>
       <div>
         <h1>Round Robin Scheduler</h1>
-        <p>Simulator penjadwalan CPU</p>
+        <p>Media pembelajaran penjadwalan CPU</p>
       </div>
     </div>
+    <nav class="nav" aria-label="Menu utama">
+      <a href="#/materi" data-n="materi">Materi</a>
+      <a href="#/" data-n="simulator">Simulator</a>
+      <a href="#/latihan" data-n="latihan">Latihan</a>
+      <a href="#/kuis" data-n="kuis">Kuis</a>
+    </nav>
     <div class="top-r">
       <span class="pill mono">preemptive · time quantum</span>
       <button type="button" class="theme" onclick="toggleTheme()" title="Ganti tema" aria-label="Ganti tema">
@@ -37,6 +43,7 @@
 
 <main class="container" id="app"></main>
 
+<script src="belajar.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

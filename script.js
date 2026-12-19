@@ -1,5 +1,5 @@
 /* ==========================================================
-   Round Robin Scheduler — HTML + CSS + JavaScript murni
+   Round Robin Scheduler (media pembelajaran) — HTML + CSS + JavaScript murni
    Pengganti Laravel: riwayat disimpan di localStorage browser
    ========================================================== */
 
@@ -425,6 +425,13 @@ function riwayatHtml(riwayat, aktif) {
 function tampil() {
   if (stopSim) { stopSim(); stopSim = null; }
 
+  var halaman = (location.hash || '').replace(/^#\//, '');
+  setNav(halaman);
+  if (halaman === 'materi' || halaman === 'latihan' || halaman === 'kuis') {
+    tampilBelajar(halaman);
+    return;
+  }
+
   var m = (location.hash || '').match(/^#\/simulasi\/(\d+)$/);
   var aktif = null;
   if (m) {
@@ -447,7 +454,7 @@ function tampil() {
   h += '<div class="layout">' + konfigurasiHtml(quantum, rows) + simulasiHtml(hasil, quantum) + '</div>';
   if (hasil) h += hasilHtml(hasil);
   h += riwayatHtml(riwayat, aktif);
-  h += '<footer>Round Robin Scheduler · dibuat dengan HTML, CSS &amp; JavaScript</footer>';
+  h += footerHtml();
   if (hasil) h += '<canvas id="confetti"></canvas>';
 
   document.getElementById('app').innerHTML = h;
@@ -455,6 +462,7 @@ function tampil() {
   document.getElementById('form-rr').addEventListener('submit', kirimForm);
   window.scrollTo(0, 0);
 
+  if (contohTertunda) { isiContoh(contohTertunda); contohTertunda = null; }
   if (hasil) stopSim = jalankanSimulasi(hasil, quantum);
 }
 
@@ -768,4 +776,4 @@ function jalankanSimulasi(DATA, QUANTUM) {
 /* ---------- Mulai ---------- */
 muatDB();
 window.addEventListener('hashchange', tampil);
-tampil();
+if (!location.hash) { location.replace('#/materi'); } else { tampil(); }
